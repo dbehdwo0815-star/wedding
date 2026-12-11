@@ -16,6 +16,7 @@
 <meta property="og:url" content="https://dbehdwo0815-star.github.io/wedding/">
 <meta name="theme-color" content="#5F4D7D">
 <style>
+html{scroll-behavior:smooth}
 @font-face{font-family:'Pretendard';font-weight:400;src:url(assets/fonts/Pretendard-Regular.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Pretendard';font-weight:500;src:url(assets/fonts/Pretendard-Medium.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Pretendard';font-weight:600;src:url(assets/fonts/Pretendard-SemiBold.woff2) format('woff2');font-display:swap}
@@ -92,6 +93,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .addr{margin:8px 0 22px;color:var(--sub)}
 .map{margin:28px 0 12px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .mapcap{font-size:12px;color:var(--sub);margin:0 0 20px}
+.callout{text-align:left;word-break:keep-all;background:#F3EFF8;border-left:3px solid var(--accent);border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.7;color:var(--ink)}
+.callout b{display:block;color:var(--accent);font-weight:700;font-size:16px;margin-bottom:4px}
+.callout+.callout{margin-top:12px}
+.ask{margin-top:36px;word-break:keep-all;text-align:center;background:#F3EFF8;border-radius:16px;padding:22px 20px}
+.ask b{display:block;color:var(--accent);font-size:17px;font-weight:700;margin-bottom:6px}
+.ask p{font-size:15px;line-height:1.7;color:var(--ink);margin:0 0 14px}
+.ask a{display:inline-block;padding:12px 26px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
 .maps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:48px}
 .maps a{display:block;padding:13px 0;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
 .ways{text-align:left;display:grid;gap:28px}
@@ -172,6 +180,7 @@ footer{padding:40px 0 56px;font-size:12px;letter-spacing:.24em;color:#A39DAA;tex
   <p class="when">토요일 오후 5시 30분</p>
   <div class="cal" id="cal" aria-label="2027년 4월 달력"></div>
   <p class="dday" id="dday"></p>
+  <div class="ask"><b>참석 여부를 꼭 알려주세요</b><p>지정 테이블로 자리를 준비하려고 해요.<br>미리 알려주시면 편안한 자리로 모실게요.</p><a href="#rsvp-sec">참석 여부 알려주기</a></div>
 </section>
 
 <!-- 5. 갤러리 (CONFIG.gallery 에 사진 파일 이름을 넣어요) -->
@@ -198,22 +207,23 @@ footer{padding:40px 0 56px;font-size:12px;letter-spacing:.24em;color:#A39DAA;tex
     <a href="https://map.kakao.com/link/search/%ED%81%AC%EB%A0%88%EC%8A%A4%ED%8A%B872" target="_blank" rel="noopener">카카오맵</a>
     <a href="tmap://search?name=%ED%81%AC%EB%A0%88%EC%8A%A4%ED%8A%B872">티맵</a>
   </div>
+  <div class="callout" style="margin-bottom:32px"><b>셔틀버스 이용을 권해 드려요</b>역에서 홀까지 걸어오시는 길은 경사가 가파른 언덕길이에요.<br>동대입구역 6번 출구에서 셔틀버스를 이용해 주세요.</div>
   <div class="ways">
     <div><p class="t">주차</p><p>800대 · 2시간 무료<br>후문 주차 시 계단 이용 필수</p></div>
-    <div><p class="t">셔틀버스</p><p>동대입구역(3호선) 6번 출구<br>10~15분 간격 · 노란색 버스<br>역에서 걸어오시는 길은 경사가 가파른 언덕길이라<br>셔틀버스 이용을 권해 드립니다.</p></div>
+    <div><p class="t">셔틀버스</p><p>동대입구역(3호선) 6번 출구<br>10~15분 간격 · 노란색 버스</p></div>
     <div><p class="t">버스</p><p>동대입구역 6번 출구 : 01A · 01B번<br>동대입구역 2번 출구 : 420번<br>국립극장 하차 후 맞은편</p></div>
   </div>
   <div class="note">
-    <b>1부 · 2부 (총 100분)</b><br>1부 종료 후, 기념 촬영과 함께 코스 식사가 시작됩니다.<br><br>
-    <b>화환 안내</b><br>웨딩홀 규정상 화환 반입이 불가한 점 양해 부탁드립니다.<br>축하해 주시는 마음만 감사히 받겠습니다.
+    <b>1부 · 2부 (총 100분)</b><br>1부 종료 후, 기념 촬영과 함께 코스 식사가 시작됩니다.
   </div>
+  <div class="callout" style="margin-top:12px"><b>화환은 받지 않습니다</b>웨딩홀 규정상 화환 반입이 불가한 점 양해 부탁드립니다.<br>축하해 주시는 마음만 감사히 받겠습니다.</div>
 </section>
 
 <!-- 7. 참석 의사 (CONFIG.rsvpUrl 에 구글 시트 주소를 넣으면 답변이 저장돼요) -->
-<section class="reveal" style="border-top:1px solid var(--line)">
+<section id="rsvp-sec" class="reveal" style="border-top:1px solid var(--line)">
   <p class="label">RSVP</p>
   <h2>참석 의사를 알려주세요</h2>
-  <p class="muted" style="font-size:15px">코스 식사 준비를 위해<br>참석 여부를 미리 여쭙습니다.</p>
+  <p class="muted" style="font-size:15px">지정 테이블과 코스 식사 준비를 위해<br>참석 여부를 꼭 알려주세요.</p>
   <form id="rsvp">
     <fieldset><legend>어느 쪽 하객이신가요?</legend>
       <div class="seg"><input type="radio" name="side" id="s1" value="신랑측" required><label for="s1">신랑측</label><input type="radio" name="side" id="s2" value="신부측"><label for="s2">신부측</label></div>
