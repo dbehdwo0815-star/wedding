@@ -17,6 +17,8 @@
 <meta name="theme-color" content="#5F4D7D">
 <style>
 html{scroll-behavior:smooth}
+@font-face{font-family:'Instrument Serif';font-style:normal;src:url(assets/fonts/InstrumentSerif.woff2) format('woff2');font-display:block}
+@font-face{font-family:'Instrument Serif';font-style:italic;src:url(assets/fonts/InstrumentSerif-Italic.woff2) format('woff2');font-display:block}
 @font-face{font-family:'Pretendard';font-weight:400;src:url(assets/fonts/Pretendard-Regular.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Pretendard';font-weight:500;src:url(assets/fonts/Pretendard-Medium.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Pretendard';font-weight:600;src:url(assets/fonts/Pretendard-SemiBold.woff2) format('woff2');font-display:swap}
@@ -44,19 +46,23 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ---------- 첫 화면: 종이 청첩장과 같은 보라 ---------- */
 .hero{position:relative;min-height:78svh;padding:56px 28px 48px;background:var(--purple) url(assets/paper.jpg) center/cover;color:#F4F1EC;display:flex;flex-direction:column}
-.hero .top{flex:1;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:.42em;font-weight:500}
+.hero{color:#17131C}
+.hero .top{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-weight:400;line-height:.86;padding:24px 0 40px}
+.hero .top .nm{font-size:clamp(64px,22vw,96px);letter-spacing:.005em}
+.hero .top .amp{font-style:italic;font-size:clamp(30px,10vw,44px);line-height:1;margin:18px 0 12px;opacity:.85}
 .hero .names{flex:1;display:flex;justify-content:center;align-items:center;gap:36px;padding:40px 0}
 .vname{writing-mode:vertical-rl;display:flex;align-items:center;gap:14px}
 .vname small{font-size:13px;font-weight:600;letter-spacing:.04em}
 .vname b{font-family:var(--serif);font-weight:400;font-size:64px;line-height:1;letter-spacing:.08em}
-.hero .info{border-top:1px solid rgba(244,241,236,.85);padding-top:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;text-align:left}
+.hero .info{border-top:1px solid rgba(23,19,28,.8);padding-top:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;text-align:left}
 .hero .info .d{font-size:18px;font-weight:600;line-height:1.45}
 .hero .info .v{font-size:14px;text-align:right;line-height:1.55}
-.scroll{margin:28px auto 0;width:1px;height:36px;background:linear-gradient(#F4F1EC,transparent);animation:drop 2.2s ease-in-out infinite}
+.scroll{margin:28px auto 0;width:1px;height:36px;background:linear-gradient(#17131C,transparent);animation:drop 2.2s ease-in-out infinite}
 @keyframes drop{0%,100%{opacity:.2;transform:translateY(-6px)}50%{opacity:1;transform:none}}
 
 /* ---------- 사진 ---------- */
 .photo{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#EEEBF1}
+img.photo.main{aspect-ratio:auto;height:auto}
 .slot{display:flex;align-items:center;justify-content:center;color:#9C96A3;font-size:13px;letter-spacing:.1em}
 
 /* ---------- 인사말 · 혼주 ---------- */
@@ -151,7 +157,7 @@ footer{padding:40px 0 56px;font-size:12px;letter-spacing:.24em;color:#A39DAA;tex
 
 <!-- 1. 첫 화면 -->
 <header class="hero">
-  <div class="top"><span>LOVE NEVER FAILS</span></div>
+  <h1 class="top" aria-label="동재 그리고 지현"><span class="nm">DONGJAE</span><span class="amp">&amp;</span><span class="nm">JIHYUN</span></h1>
   <div class="info">
     <div class="d">2027년 4월 3일 토요일<br>오후 5시 30분</div>
     <div class="v">크레스트72<br>글라스홀</div>
@@ -160,7 +166,7 @@ footer{padding:40px 0 56px;font-size:12px;letter-spacing:.24em;color:#A39DAA;tex
 </header>
 
 <!-- 2. 대표 사진 (assets/photos/main.jpg 를 넣으면 자동으로 보여요) -->
-<img class="photo" src="assets/photos/main.jpg" alt="유동재 서지현 웨딩 사진" onerror="this.outerHTML='<div class=&quot;photo slot&quot;>대표 사진 자리</div>'">
+<img class="photo main" src="assets/photos/main.jpg" alt="유동재 서지현 웨딩 사진" onerror="this.outerHTML='<div class=&quot;photo slot&quot;>대표 사진 자리</div>'">
 
 <!-- 3. 인사말 · 혼주 -->
 <section class="reveal">
