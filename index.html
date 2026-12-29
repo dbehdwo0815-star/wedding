@@ -96,7 +96,8 @@ img.photo.main{aspect-ratio:auto;height:auto}
 .gmore{display:block;margin:22px auto 0;padding:11px 26px;border:1px solid var(--accent);border-radius:999px;background:#fff;color:var(--accent);font:inherit;font-size:14px}
 .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:20}
 .lightbox.on{display:flex}
-.lightbox img{max-width:100%;max-height:86vh}
+.lightbox img{max-width:100%;max-height:86vh;user-select:none;-webkit-user-drag:none}
+.lightbox{touch-action:pan-y}
 .lightbox .x{position:absolute;top:14px;right:16px;background:none;border:0;font-size:30px;color:#fff;width:48px;height:48px}
 .lightbox .nav{position:absolute;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:32px;width:52px;height:72px}
 .lightbox .prev{left:0}.lightbox .next{right:0}
@@ -321,6 +322,10 @@ let lbI=0;
 function lbOpen(i){lbI=i;$('#lbimg').src='assets/photos/g/'+CONFIG.gallery[i]+'.jpg';$('#lb').classList.add('on')}
 function lbClose(){$('#lb').classList.remove('on')}
 function lbMove(d){const n=CONFIG.gallery.length;lbOpen((lbI+d+n)%n)}
+(function(){let x0=null,y0=0;const lb=$('#lb');
+lb.addEventListener('touchstart',e=>{if(e.touches.length!==1){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+lb.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2)lbMove(dx<0?1:-1);},{passive:true});})();
 document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbMove(-1);if(e.key==='ArrowRight')lbMove(1)});
 
 // 계좌
