@@ -192,19 +192,6 @@ footer{padding:40px 0 56px;font-size:12px;letter-spacing:.24em;color:#A39DAA;tex
   <div class="ask"><b>참석 여부를 꼭 알려주세요</b><p>지정 테이블로 자리를 준비하려고 해요.<br>미리 알려주시면 편안한 자리로 모실게요.</p><a href="#rsvp-sec">참석 여부 알려주기</a></div>
 </section>
 
-<!-- 5. 갤러리 (CONFIG.gallery 에 사진 파일 이름을 넣어요) -->
-<section class="reveal" style="padding-left:0;padding-right:0">
-  <p class="label">GALLERY</p>
-  <div class="gallery" id="gallery"></div>
-  <button type="button" class="gmore" id="gmore" hidden>사진 더보기</button>
-</section>
-<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
-  <button class="x" aria-label="닫기" onclick="lbClose()">×</button>
-  <button class="nav prev" aria-label="이전 사진" onclick="lbMove(-1)">‹</button>
-  <img id="lbimg" alt="">
-  <button class="nav next" aria-label="다음 사진" onclick="lbMove(1)">›</button>
-</div>
-
 <!-- 6. 오시는 길 -->
 <section class="reveal">
   <p class="label">LOCATION</p>
@@ -228,6 +215,19 @@ footer{padding:40px 0 56px;font-size:12px;letter-spacing:.24em;color:#A39DAA;tex
   </div>
   <div class="callout" style="margin-top:12px"><b>화환은 받지 않습니다</b>웨딩홀 규정상 화환 반입이 불가한 점 양해 부탁드립니다.<br>축하해 주시는 마음만 감사히 받겠습니다.</div>
 </section>
+
+<!-- 5. 갤러리 (CONFIG.gallery 에 사진 파일 이름을 넣어요) -->
+<section class="reveal" style="padding-left:0;padding-right:0">
+  <p class="label">GALLERY</p>
+  <div class="gallery" id="gallery"></div>
+  <button type="button" class="gmore" id="gmore" hidden>사진 더보기</button>
+</section>
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <button class="x" aria-label="닫기" onclick="lbClose()">×</button>
+  <button class="nav prev" aria-label="이전 사진" onclick="lbMove(-1)">‹</button>
+  <img id="lbimg" alt="">
+  <button class="nav next" aria-label="다음 사진" onclick="lbMove(1)">›</button>
+</div>
 
 <!-- 8. 마음 전하실 곳 (CONFIG.accounts 에서 고쳐요) -->
 <section class="reveal" style="border-top:1px solid var(--line)">
