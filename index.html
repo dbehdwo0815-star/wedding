@@ -92,9 +92,11 @@ img.photo.main{aspect-ratio:auto;height:auto}
 .gallery img{width:100%;height:100%;object-fit:cover;display:block}
 .gallery .more-hide{display:none}
 .gallery.open .more-hide{display:block}
-.gallery.peek{position:relative;overflow:hidden}
-.gallery.peek .pk{display:block}
-.gallery.peek::after{content:'';position:absolute;left:0;right:0;bottom:0;height:var(--fade,90px);background:linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.6) 50%,#fff 96%);pointer-events:none}
+.gwrap{position:relative}
+.gallery.peek .pk{display:block;position:relative;pointer-events:none}
+.gallery.peek .pk img{opacity:.28;filter:blur(2px) grayscale(.3)}
+.gallery.peek .pk::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.15),rgba(255,255,255,.55) 60%,#fff)}
+.gwrap.peek .gmore{position:absolute;left:50%;bottom:var(--pb,12.5%);transform:translate(-50%,50%);margin:0;box-shadow:0 2px 12px rgba(23,19,28,.08)}
 .gmore[hidden]{display:none}
 .gmore{position:relative;z-index:1;display:block;margin:6px auto 0;padding:11px 26px;border:1px solid var(--accent);border-radius:999px;background:#fff;color:var(--accent);font:inherit;font-size:14px}
 .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:20}
@@ -210,8 +212,10 @@ footer{padding:40px 0 56px;font-size:12px;letter-spacing:.24em;color:#A39DAA;tex
 <!-- 5. 갤러리 (CONFIG.gallery 에 사진 파일 이름을 넣어요) -->
 <section class="reveal" style="padding-left:0;padding-right:0">
   <p class="label">GALLERY</p>
-  <div class="gallery" id="gallery"></div>
-  <button type="button" class="gmore" id="gmore" hidden>사진 더보기</button>
+  <div class="gwrap" id="gwrap">
+    <div class="gallery" id="gallery"></div>
+    <button type="button" class="gmore" id="gmore" hidden>사진 더보기</button>
+  </div>
 </section>
 
 <!-- 6. 오시는 길 -->
@@ -328,11 +332,10 @@ async function copy(t,done){try{await navigator.clipboard.writeText(t)}catch(_){
   if(!list.length){for(let i=0;i<6;i++) g.insertAdjacentHTML('beforeend','<button type="button" class="slot" aria-label="사진 자리">사진</button>');return}
   const F=CONFIG.galleryFirst||list.length;
   list.forEach((n,i)=>g.insertAdjacentHTML('beforeend',`<button type="button"${i>=F?(i<F+3?' class="more-hide pk"':' class="more-hide"'):''} aria-label="사진 ${i+1} 크게 보기" onclick="${i>=F?'gOpenOr':'lbOpen'}(${i})"><img src="assets/photos/g/t/${n}.jpg?v=4" alt="" loading="lazy"></button>`));
-  const b=$('#gmore');
-  const fit=()=>{if(!g.classList.contains('peek'))return;const c=g.querySelector('button');if(!c)return;const h=c.offsetHeight,gap=3,rows=Math.ceil(F/3),peek=Math.round(h*.42);g.style.maxHeight=(rows*(h+gap)+peek)+'px';g.style.setProperty('--fade',peek+'px')};
-  const set=o=>{g.classList.toggle('open',o);g.classList.toggle('peek',!o);if(o)g.style.maxHeight='';b.textContent=o?'접기':'사진 더보기';fit()};
+  const b=$('#gmore'), w=$('#gwrap');
+  const set=o=>{g.classList.toggle('open',o);g.classList.toggle('peek',!o);w.classList.toggle('peek',!o);b.textContent=o?'접기':'사진 더보기'};
   window.gOpenOr=i=>{if(g.classList.contains('open'))lbOpen(i);else set(true)};
-  if(list.length>F){b.hidden=false;set(false);addEventListener('resize',fit);addEventListener('load',fit);
+  if(list.length>F){b.hidden=false;w.style.setProperty('--pb',(50/(Math.ceil(F/3)+1))+'%');set(false);
     b.onclick=()=>{const o=!g.classList.contains('open');set(o);if(!o)g.scrollIntoView({block:'start'})}}
 })();
 (function(){const j=$('#jump');const f=()=>j.classList.toggle('on',scrollY>400);addEventListener('scroll',f,{passive:true});f()})();
