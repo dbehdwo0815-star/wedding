@@ -287,7 +287,7 @@ footer{padding:40px 0 56px;font-size:12px;letter-spacing:.24em;color:#A39DAA;tex
 const CONFIG = {
   wedding: new Date('2027-04-03T17:30:00+09:00'),
   gallery: [ /* 후보 번호 순서 (assets/photos/g/번호.jpg) */
-    '36', '05', '37', '41', '52', '42', '13', '32', '34', '21', '17', '11', '49', '50', '44', '26', '27', '25', '48', '47', '43', '45', '46', '51', '06', '40', '15', '01', '02', '04', '08', '09', '03', '07', '31', '38', '30', '28', '29', '23', '33', '35', '14', '39', '16', '18', '22'
+    '36', '05', '37', '41', '52', '42', '13', '32', '34', '21', '17', '11', '49', '50', '44', '26', '27', '25', '22', '47', '43', '45', '46', '51', '06', '40', '15', '01', '02', '04', '08', '09', '03', '07', '31', '38', '30', '28', '29', '23', '33', '35', '14', '39', '16', '18'
   ],
   galleryFirst: 12,
   accounts: {
@@ -326,13 +326,13 @@ async function copy(t,done){try{await navigator.clipboard.writeText(t)}catch(_){
   const g=$('#gallery'), list=CONFIG.gallery;
   if(!list.length){for(let i=0;i<6;i++) g.insertAdjacentHTML('beforeend','<button type="button" class="slot" aria-label="사진 자리">사진</button>');return}
   const F=CONFIG.galleryFirst||list.length;
-  list.forEach((n,i)=>g.insertAdjacentHTML('beforeend',`<button type="button"${i>=F?' class="more-hide"':''} aria-label="사진 ${i+1} 크게 보기" onclick="lbOpen(${i})"><img src="assets/photos/g/t/${n}.jpg?v=2" alt="" loading="lazy"></button>`));
+  list.forEach((n,i)=>g.insertAdjacentHTML('beforeend',`<button type="button"${i>=F?' class="more-hide"':''} aria-label="사진 ${i+1} 크게 보기" onclick="lbOpen(${i})"><img src="assets/photos/g/t/${n}.jpg?v=3" alt="" loading="lazy"></button>`));
   const b=$('#gmore');
   if(list.length>F){b.hidden=false;b.onclick=()=>{const o=g.classList.toggle('open');b.textContent=o?'접기':'사진 더보기';if(!o)g.scrollIntoView({block:'start'})}}
 })();
 (function(){const j=$('#jump');const f=()=>j.classList.toggle('on',scrollY>400);addEventListener('scroll',f,{passive:true});f()})();
 let lbI=0;
-function lbOpen(i){lbI=i;$('#lbimg').src='assets/photos/g/'+CONFIG.gallery[i]+'.jpg?v=2';$('#lb').classList.add('on')}
+function lbOpen(i){lbI=i;$('#lbimg').src='assets/photos/g/'+CONFIG.gallery[i]+'.jpg?v=3';$('#lb').classList.add('on')}
 function lbClose(){$('#lb').classList.remove('on')}
 function lbMove(d){const n=CONFIG.gallery.length;lbOpen((lbI+d+n)%n)}
 (function(){let x0=null,y0=0;const lb=$('#lb');
