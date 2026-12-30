@@ -92,8 +92,11 @@ img.photo.main{aspect-ratio:auto;height:auto}
 .gallery img{width:100%;height:100%;object-fit:cover;display:block}
 .gallery .more-hide{display:none}
 .gallery.open .more-hide{display:block}
+.gallery.peek{position:relative;overflow:hidden}
+.gallery.peek .pk{display:block}
+.gallery.peek::after{content:'';position:absolute;left:0;right:0;bottom:0;height:var(--fade,90px);background:linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.6) 50%,#fff 96%);pointer-events:none}
 .gmore[hidden]{display:none}
-.gmore{display:block;margin:22px auto 0;padding:11px 26px;border:1px solid var(--accent);border-radius:999px;background:#fff;color:var(--accent);font:inherit;font-size:14px}
+.gmore{position:relative;z-index:1;display:block;margin:6px auto 0;padding:11px 26px;border:1px solid var(--accent);border-radius:999px;background:#fff;color:var(--accent);font:inherit;font-size:14px}
 .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:20}
 .lightbox.on{display:flex}
 .lightbox img{max-width:100%;max-height:86vh;user-select:none;-webkit-user-drag:none}
@@ -324,9 +327,13 @@ async function copy(t,done){try{await navigator.clipboard.writeText(t)}catch(_){
   const g=$('#gallery'), list=CONFIG.gallery;
   if(!list.length){for(let i=0;i<6;i++) g.insertAdjacentHTML('beforeend','<button type="button" class="slot" aria-label="사진 자리">사진</button>');return}
   const F=CONFIG.galleryFirst||list.length;
-  list.forEach((n,i)=>g.insertAdjacentHTML('beforeend',`<button type="button"${i>=F?' class="more-hide"':''} aria-label="사진 ${i+1} 크게 보기" onclick="lbOpen(${i})"><img src="assets/photos/g/t/${n}.jpg?v=4" alt="" loading="lazy"></button>`));
+  list.forEach((n,i)=>g.insertAdjacentHTML('beforeend',`<button type="button"${i>=F?(i<F+3?' class="more-hide pk"':' class="more-hide"'):''} aria-label="사진 ${i+1} 크게 보기" onclick="${i>=F?'gOpenOr':'lbOpen'}(${i})"><img src="assets/photos/g/t/${n}.jpg?v=4" alt="" loading="lazy"></button>`));
   const b=$('#gmore');
-  if(list.length>F){b.hidden=false;b.onclick=()=>{const o=g.classList.toggle('open');b.textContent=o?'접기':'사진 더보기';if(!o)g.scrollIntoView({block:'start'})}}
+  const fit=()=>{if(!g.classList.contains('peek'))return;const c=g.querySelector('button');if(!c)return;const h=c.offsetHeight,gap=3,rows=Math.ceil(F/3),peek=Math.round(h*.42);g.style.maxHeight=(rows*(h+gap)+peek)+'px';g.style.setProperty('--fade',peek+'px')};
+  const set=o=>{g.classList.toggle('open',o);g.classList.toggle('peek',!o);if(o)g.style.maxHeight='';b.textContent=o?'접기':'사진 더보기';fit()};
+  window.gOpenOr=i=>{if(g.classList.contains('open'))lbOpen(i);else set(true)};
+  if(list.length>F){b.hidden=false;set(false);addEventListener('resize',fit);addEventListener('load',fit);
+    b.onclick=()=>{const o=!g.classList.contains('open');set(o);if(!o)g.scrollIntoView({block:'start'})}}
 })();
 (function(){const j=$('#jump');const f=()=>j.classList.toggle('on',scrollY>400);addEventListener('scroll',f,{passive:true});f()})();
 let lbI=0;
