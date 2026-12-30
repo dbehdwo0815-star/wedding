@@ -38,7 +38,7 @@ html{scroll-behavior:smooth}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#F4F2F6;color:var(--ink);font-family:'Pretendard',-apple-system,sans-serif;font-size:16px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}
 .wrap{max-width:480px;margin:0 auto;background:var(--bg);overflow:hidden}
-section{padding:88px 28px;text-align:center}
+section{padding:60px 28px;text-align:center}
 .label{font-size:12px;letter-spacing:.32em;color:var(--accent);margin:0 0 28px;font-weight:500}
 h2{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.45;margin:0 0 32px}
 p{margin:0}
@@ -199,7 +199,7 @@ footer{padding:40px 0 56px;font-size:12px;letter-spacing:.24em;color:#A39DAA;tex
   <div class="cal" id="cal" aria-label="2027년 4월 달력"></div>
   <p class="dday" id="dday"></p>
   <div class="ask"><b>참석 여부를 알려주세요</b><p>지정 테이블로 자리를 준비하려고 해요.<br>미리 알려주시면 편안한 자리로 모실게요.</p><a href="#rsvp-sec">참석 여부 알려주기</a></div>
-  <div class="callout" style="margin-top:16px;text-align:left"><b>화환은 받지 않습니다</b>웨딩홀 규정상 화환 반입이 불가한 점 양해 부탁드립니다.<br>축하해 주시는 마음만 감사히 받겠습니다.</div>
+  <div class="callout" style="margin-top:28px;text-align:left"><b>화환은 받지 않습니다</b>웨딩홀 규정상 화환 반입이 불가한 점 양해 부탁드립니다.<br>축하해 주시는 마음만 감사히 받겠습니다.</div>
 </section>
 
 <!-- 6. 오시는 길 -->
@@ -252,8 +252,8 @@ footer{padding:40px 0 56px;font-size:12px;letter-spacing:.24em;color:#A39DAA;tex
 <!-- 7. 참석 의사 (CONFIG.rsvpUrl 에 구글 시트 주소를 넣으면 답변이 저장돼요) -->
 <section id="rsvp-sec" class="reveal" style="border-top:1px solid var(--line)">
   <p class="label">RSVP</p>
-  <h2>참석 의사를 알려주세요</h2>
-  <p class="muted" style="font-size:15px">지정 테이블과 코스 식사 준비를 위해<br>참석 여부를 알려주세요.</p>
+  <h2 style="margin-bottom:14px">참석 의사를 알려주세요</h2>
+  <p class="muted" style="font-size:15px;margin:0 0 36px">지정 테이블과 코스 식사 준비를 위해<br>참석 여부를 알려주세요.</p>
   <form id="rsvp">
     <fieldset><legend>어느 쪽 하객이신가요?</legend>
       <div class="seg"><input type="radio" name="side" id="s1" value="신랑측" required><label for="s1">신랑측</label><input type="radio" name="side" id="s2" value="신부측"><label for="s2">신부측</label></div>
