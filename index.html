@@ -331,7 +331,7 @@ async function copy(t,done){try{await navigator.clipboard.writeText(t)}catch(_){
   const g=$('#gallery'), list=CONFIG.gallery;
   if(!list.length){for(let i=0;i<6;i++) g.insertAdjacentHTML('beforeend','<button type="button" class="slot" aria-label="사진 자리">사진</button>');return}
   const F=CONFIG.galleryFirst||list.length;
-  list.forEach((n,i)=>g.insertAdjacentHTML('beforeend',`<button type="button"${i>=F?(i<F+3?' class="more-hide pk"':' class="more-hide"'):''} aria-label="사진 ${i+1} 크게 보기" onclick="${i>=F?'gOpenOr':'lbOpen'}(${i})"><img src="assets/photos/g/t/${n}.jpg?v=5" alt="" loading="lazy"></button>`));
+  list.forEach((n,i)=>g.insertAdjacentHTML('beforeend',`<button type="button"${i>=F?(i<F+3?' class="more-hide pk"':' class="more-hide"'):''} aria-label="사진 ${i+1} 크게 보기" onclick="${i>=F?'gOpenOr':'lbOpen'}(${i})"><img src="assets/photos/g/t/${n}.jpg?v=6" alt="" loading="lazy"></button>`));
   const b=$('#gmore'), w=$('#gwrap');
   const set=o=>{g.classList.toggle('open',o);g.classList.toggle('peek',!o);w.classList.toggle('peek',!o);b.textContent=o?'접기':'사진 더보기'};
   window.gOpenOr=i=>{if(g.classList.contains('open'))lbOpen(i);else set(true)};
@@ -340,7 +340,7 @@ async function copy(t,done){try{await navigator.clipboard.writeText(t)}catch(_){
 })();
 (function(){const j=$('#jump');const f=()=>j.classList.toggle('on',scrollY>400);addEventListener('scroll',f,{passive:true});f()})();
 let lbI=0;
-function lbOpen(i){lbI=i;$('#lbimg').src='assets/photos/g/'+CONFIG.gallery[i]+'.jpg?v=5';$('#lb').classList.add('on')}
+function lbOpen(i){lbI=i;$('#lbimg').src='assets/photos/g/'+CONFIG.gallery[i]+'.jpg?v=6';$('#lb').classList.add('on')}
 function lbClose(){$('#lb').classList.remove('on')}
 function lbMove(d){const n=CONFIG.gallery.length;lbOpen((lbI+d+n)%n)}
 (function(){let x0=null,y0=0;const lb=$('#lb');
